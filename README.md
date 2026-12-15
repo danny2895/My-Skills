@@ -7,6 +7,7 @@ Portable, provider-agnostic Agent Skills formatted with [`agentskills.io`](https
 | File | Skill | Size | What it does |
 |------|-------|------|--------------|
 | [`decision-stress-test.md`](decision-stress-test.md) | **Decision Stress-Test** | 77 lines | Stress-tests memos, proposals, strategies, research plans, and complex decisions through frontier questioning and evidence-gated devil's-advocate critique. |
+| [`email-thread-summariser.md`](email-thread-summariser.md) | **Email Thread Summariser & RACI Tracker** | 52 lines | Summarises single email chains and multi-file case bundles (`.msg`, `.eml`, `.html`, `.docx`, pasted text) into an auditable operational brief with chronological branches, action queues, RACI governance, and risk flags. |
 
 ### Decision Stress-Test
 
@@ -23,14 +24,29 @@ Portable, provider-agnostic Agent Skills formatted with [`agentskills.io`](https
   2. **Devil's Advocate & Evidence-Gated Rebuttal:** 2–3 domain-matched personas (`Executive Resource Allocator`, `Target Audience / End Customer`, `Execution / Operations Owner`, `Risk / Compliance / Second-Order Reviewer`, `First-Principles Evidence Analyst`) issuing 3-line objections that only downgrade or close on concrete evidence, structural changes, or factual corrections.
   3. **Convergence:** ~25-line synthesis covering **Decision Brief**, **Survived Risks & Trade-Offs**, and **Unverified Assumptions**.
 
+### Email Thread Summariser & RACI Tracker
+
+- **Multi-format intake & graceful fallbacks:** Accepts single chains or multi-file bundles (`.msg`, `.eml`, `.html`, `.docx`, or pasted text), deduplicating quoted replies, parsing HTML/Markdown tables, inspecting images (or flagging `[Unreadable Inline Image]`), and halting before summarising if any binary `.msg` file is unreadable.
+- **User identity gate & adaptive depth:** Auto-detects `"You"` from prompt context, forwarder attribution, or a single active `To:` recipient; pauses with a single 1-line question when multiple active `To:` recipients exist without a stated name. Uses the full 7-section brief for actionable threads and collapses purely informational FYI chains.
+- **7-section operational brief & strict governance:**
+  1. **Executive Brief & Current Status**
+  2. **Chronological Developments** (`YYYY-MM-DD HH:MM [TZ]`, dated phases, explicit `[Branch ...]` fork labels)
+  3. **Decisions & Commitments Made** (strictly separated from unconfirmed proposals)
+  4. **Your Action Queue vs. Waiting-On Tracker** (with ageing/staleness flags)
+  5. **RACI Matrix** (`>= 1 R`, `<= 1 A`, `TBD (Unassigned)` = 0, passive CCs excluded unless explicit `I`)
+  6. **Risks, Contradictions & Unanswered Questions** (mirrors all RACI violations and conflicting claims)
+  7. **Attachments & Referenced Artefacts** (`Present`, `Missing / Not Attached`, or `[Unreadable Inline Image]`)
+
 ## Usage
 
 Each skill uses standard YAML frontmatter (`name`, `description`) followed by Markdown instructions.
 
-To install in runtimes that expect directory-based `agentskills.io` discovery, place the file at `decision-stress-test/SKILL.md`:
+To install in runtimes that expect directory-based `agentskills.io` discovery, place each file under `<skill-name>/SKILL.md`:
 
 ```text
 skills/
-└── decision-stress-test/
-    └── SKILL.md   ← decision-stress-test.md
+├── decision-stress-test/
+│   └── SKILL.md   ← decision-stress-test.md
+└── email-thread-summariser/
+    └── SKILL.md   ← email-thread-summariser.md
 ```
