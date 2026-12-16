@@ -8,6 +8,7 @@ Portable, provider-agnostic Agent Skills formatted with [`agentskills.io`](https
 |------|-------|------|--------------|
 | [`decision-stress-test.md`](decision-stress-test.md) | **Decision Stress-Test** | 77 lines | Stress-tests memos, proposals, strategies, research plans, and complex decisions through frontier questioning and evidence-gated devil's-advocate critique. |
 | [`email-thread-summariser.md`](email-thread-summariser.md) | **Email Thread Summariser & RACI Tracker** | 52 lines | Summarises single email chains and multi-file case bundles (`.msg`, `.eml`, `.html`, `.docx`, pasted text) into an auditable operational brief with chronological branches, action queues, RACI governance, and risk flags. |
+| [`ppt-vba-generator.md`](ppt-vba-generator.md) | **Brand-Aware PPT VBA Generator** | 106 lines | Converts brand guidelines Markdown and a topic brief or outline into crash-proof, cross-platform PowerPoint VBA macros with anti-overflow geometry and a slide-by-slide visual asset guide. |
 
 ### Decision Stress-Test
 
@@ -37,6 +38,12 @@ Portable, provider-agnostic Agent Skills formatted with [`agentskills.io`](https
   6. **Risks, Contradictions & Unanswered Questions** (mirrors all RACI violations and conflicting claims)
   7. **Attachments & Referenced Artefacts** (`Present`, `Missing / Not Attached`, or `[Unreadable Inline Image]`)
 
+### Brand-Aware PPT VBA Generator
+
+- **Mandatory brand gate & flexible parsing:** Pauses immediately if no brand guidelines `.md` or specification text is present; parses YAML frontmatter, Markdown tables, bullets, or prose for palette, fonts, dimensions (`960 x 540` pt default only when omitted), logo, and header/footer rules, disclosing every inferred minor layout setting.
+- **Adaptive routing & 9-layout taxonomy:** Outputs a 5-column storyboard and pauses once for confirmation on rough briefs, or skips straight to complete VBA on structured outlines/preview skips. Selects light/dark theme polarity dynamically and maps slides across 9 non-repeating layout archetypes with margin-preserving proportional scaling.
+- **Cross-platform VBA & visual asset guide:** Emits `Option Explicit`, `ActivePresentation`, `ppLayoutBlank`, modular `BuildSlideNN` routines, literal `RGB()`, `.Font.Name`, ASCII-only string literals, native `AddTable` / vector KPI shapes, dashed `[ICON: ...]` / `[IMAGE: ...]` placeholders (zero `AddPicture` paths or COM/ActiveX dependencies), followed by the **Slide-by-Slide Visual Asset Guide**, **Assumed Brand & Layout Defaults**, and **Quick Run Steps**.
+
 ## Usage
 
 Each skill uses standard YAML frontmatter (`name`, `description`) followed by Markdown instructions.
@@ -47,6 +54,8 @@ To install in runtimes that expect directory-based `agentskills.io` discovery, p
 skills/
 ├── decision-stress-test/
 │   └── SKILL.md   ← decision-stress-test.md
-└── email-thread-summariser/
-    └── SKILL.md   ← email-thread-summariser.md
+├── email-thread-summariser/
+│   └── SKILL.md   ← email-thread-summariser.md
+└── ppt-vba-generator/
+    └── SKILL.md   ← ppt-vba-generator.md
 ```
