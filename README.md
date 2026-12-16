@@ -9,6 +9,8 @@ Portable, provider-agnostic Agent Skills formatted with [`agentskills.io`](https
 | [`decision-stress-test.md`](decision-stress-test.md) | **Decision Stress-Test** | 77 lines | Stress-tests memos, proposals, strategies, research plans, and complex decisions through frontier questioning and evidence-gated devil's-advocate critique. |
 | [`email-thread-summariser.md`](email-thread-summariser.md) | **Email Thread Summariser & RACI Tracker** | 52 lines | Summarises single email chains and multi-file case bundles (`.msg`, `.eml`, `.html`, `.docx`, pasted text) into an auditable operational brief with chronological branches, action queues, RACI governance, and risk flags. |
 | [`ppt-vba-generator.md`](ppt-vba-generator.md) | **Brand-Aware PPT VBA Generator** | 106 lines | Converts brand guidelines Markdown and a topic brief or outline into crash-proof, cross-platform PowerPoint VBA macros with anti-overflow geometry and a slide-by-slide visual asset guide. |
+| [`skill-creator.md`](skill-creator.md) | **Skill Creator** | 78 lines | Designs, scaffolds, evaluates, and refines both single-file pure-Markdown Agent Skills and multi-file bundles (`scripts/`, `references/`, `assets/`, `evals/evals.json`). |
+| [`kw-skill-creator.md`](kw-skill-creator.md) | **Knowledge-Work Skill Creator** | 73 lines | Creates, evaluates, and refines strictly non-coding knowledge-work Agent Skills (SOPs, memos, strategy, operations, research, comms) as compact single-file pure Markdown. |
 
 ### Decision Stress-Test
 
@@ -44,6 +46,16 @@ Portable, provider-agnostic Agent Skills formatted with [`agentskills.io`](https
 - **Adaptive routing & 9-layout taxonomy:** Outputs a 5-column storyboard and pauses once for confirmation on rough briefs, or skips straight to complete VBA on structured outlines/preview skips. Selects light/dark theme polarity dynamically and maps slides across 9 non-repeating layout archetypes with margin-preserving proportional scaling.
 - **Cross-platform VBA & visual asset guide:** Emits `Option Explicit`, `ActivePresentation`, `ppLayoutBlank`, modular `BuildSlideNN` routines, literal `RGB()`, `.Font.Name`, ASCII-only string literals, native `AddTable` / vector KPI shapes, dashed `[ICON: ...]` / `[IMAGE: ...]` placeholders (zero `AddPicture` paths or COM/ActiveX dependencies), followed by the **Slide-by-Slide Visual Asset Guide**, **Assumed Brand & Layout Defaults**, and **Quick Run Steps**.
 
+### Skill Creator
+
+- **Dynamic layout routing & bundle scaffolding:** Automatically selects single-file pure Markdown vs. a multi-file `agentskills.io` bundle (`SKILL.md` + `scripts/`, `references/`, `assets/`, `evals/evals.json`) while honouring explicit user layout overrides; specifies self-contained script `--help`/error rules, `>100`-line `references/` TOCs, and `evals/evals.json` fields.
+- **5-stage authoring & verification loop:** Runs context-first dependency-tree intake (≤4 questions/round with `"yes"`-compatible defaults and blocker pause gates), `agentskills.io` frontmatter drafting (`^[a-z0-9]+(-[a-z0-9]+)*$`, `<60`-word `description`), 2–4 prompt evals with pre-fixed binary assertions and masked/simulated Content & Structure comparison, generalised refinement, and 6–10 query adversarial trigger testing.
+
+### Knowledge-Work Skill Creator
+
+- **Strict pure-Markdown & code-free guardrail:** Calibrated exclusively for non-coding knowledge work (SOPs, process maps, internal controls, strategy, memos, decks, research, comms), targeting compact single-file skills (`<250` lines) with zero scripts, CLI commands, or external dependencies, and reframing coding requests to non-coding workflow alternatives.
+- **Governance patterns & 5-stage eval loop:** Embeds context-first document inspection, missing-input/ambiguity gates, fact-vs-assumption boundaries, structured Markdown output schemas, and one-line next-step restraint alongside the shared 5-stage frontier intake, binary rubric grading, generalised refinement, and near-miss trigger testing engine.
+
 ## Usage
 
 Each skill uses standard YAML frontmatter (`name`, `description`) followed by Markdown instructions.
@@ -56,6 +68,10 @@ skills/
 │   └── SKILL.md   ← decision-stress-test.md
 ├── email-thread-summariser/
 │   └── SKILL.md   ← email-thread-summariser.md
-└── ppt-vba-generator/
-    └── SKILL.md   ← ppt-vba-generator.md
+├── ppt-vba-generator/
+│   └── SKILL.md   ← ppt-vba-generator.md
+├── skill-creator/
+│   └── SKILL.md   ← skill-creator.md
+└── kw-skill-creator/
+    └── SKILL.md   ← kw-skill-creator.md
 ```
