@@ -11,6 +11,7 @@ Portable, provider-agnostic Agent Skills formatted with [`agentskills.io`](https
 | [`ppt-vba-generator.md`](ppt-vba-generator.md) | **Brand-Aware PPT VBA Generator** | 106 lines | Converts brand guidelines Markdown and a topic brief or outline into crash-proof, cross-platform PowerPoint VBA macros with anti-overflow geometry and a slide-by-slide visual asset guide. |
 | [`skill-creator.md`](skill-creator.md) | **Skill Creator** | 78 lines | Designs, scaffolds, evaluates, and refines both single-file pure-Markdown Agent Skills and multi-file bundles (`scripts/`, `references/`, `assets/`, `evals/evals.json`). |
 | [`kw-skill-creator.md`](kw-skill-creator.md) | **Knowledge-Work Skill Creator** | 73 lines | Creates, evaluates, and refines strictly non-coding knowledge-work Agent Skills (SOPs, memos, strategy, operations, research, comms) as compact single-file pure Markdown. |
+| [`frontend-design.md`](frontend-design.md) | **Frontend Design** | 84 lines | Designs and builds distinctive, production-grade web interfaces (standalone single-file HTML/CSS/JS by default, or existing framework stacks) with token precedence, adaptive planning, accessibility, stateful interactions, and plain-verb UX copy. |
 
 ### Decision Stress-Test
 
@@ -56,6 +57,11 @@ Portable, provider-agnostic Agent Skills formatted with [`agentskills.io`](https
 - **Strict pure-Markdown & code-free guardrail:** Calibrated exclusively for non-coding knowledge work (SOPs, process maps, internal controls, strategy, memos, decks, research, comms), targeting compact single-file skills (`<250` lines) with zero scripts, CLI commands, or external dependencies, and reframing coding requests to non-coding workflow alternatives.
 - **Governance patterns & 5-stage eval loop:** Embeds context-first document inspection, missing-input/ambiguity gates, fact-vs-assumption boundaries, structured Markdown output schemas, and one-line next-step restraint alongside the shared 5-stage frontier intake, binary rubric grading, generalised refinement, and near-miss trigger testing engine.
 
+### Frontend Design
+
+- **Context-first single-gate routing & dual-mode stacks:** Inspects existing brand guides, CSS tokens, and code first, then stops at the first matching branch: **(1) One-shot build** (`"build now"`, existing UI edit, or detailed spec), **(2) Missing-context pause** (1 concrete subject/audience/job proposal + ≤3 `"yes"`-compatible defaults), or **(3) Plan-first pause** (two-pass design plan before coding). Locks strictly to supplied brand/repo tokens, defaults to standalone single-file HTML/CSS/JS (switching to React/TS/Tailwind only when specified), scopes edits, and avoids unasked installs.
+- **Taste, quality floor & plain-verb UX copy:** Distils 5 default looks, 3 typographic tells, template chrome, hero/numbering/motion restraint with a **brief-always-wins** override and no hardcoded font blacklists. Enforces mobile responsiveness (`360px`+), WCAG AA contrast, `:focus-visible`, `prefers-reduced-motion`, low-specificity CSS, working states (`Esc` + focus restoration), Google Fonts + system fallbacks / inline SVGs, explicit sample-data flags, runtime-aware static self-audit when headless, and a terse post-code output contract.
+
 ## Usage
 
 Each skill uses standard YAML frontmatter (`name`, `description`) followed by Markdown instructions.
@@ -72,6 +78,8 @@ skills/
 │   └── SKILL.md   ← ppt-vba-generator.md
 ├── skill-creator/
 │   └── SKILL.md   ← skill-creator.md
-└── kw-skill-creator/
-    └── SKILL.md   ← kw-skill-creator.md
+├── kw-skill-creator/
+│   └── SKILL.md   ← kw-skill-creator.md
+└── frontend-design/
+    └── SKILL.md   ← frontend-design.md
 ```
