@@ -1,6 +1,6 @@
 ---
 name: decision-stress-test
-description: Stress-test memos, proposals, strategies, research plans, and complex decisions through structured frontier questioning and evidence-gated devil's-advocate critique. Use whenever the user asks to grill, pressure-test, red-team, or challenge an idea, plan, or high-stakes recommendation before finalizing.
+description: Stress-test memos, proposals, strategies, research plans, and complex decisions with targeted questions and devil's-advocate critique. Use when the user asks to grill, pressure-test, red-team, challenge, or poke holes in a plan, play devil's advocate, or find what they are missing before committing. Not for proofreading or summarizing.
 ---
 
 # Decision Stress-Test
@@ -10,28 +10,33 @@ Pressure-test knowledge-work decisions with disciplined questioning and evidence
 ## Intake, Routing, and Stakes
 
 - **Context-first intake:** Inspect all memos, notes, drafts, and constraints already in context before asking anything. Ask for decision purpose or success criteria only when missing and material.
-- **Auto-route (explicit user overrides win; otherwise apply the first match):**
-  - **Red-Team-Only:** A formed memo, proposal, or plan can be critiqued immediately (stakes govern depth, not whether Phase 1 runs).
-  - **Full Stress-Test (Grill → Red-Team):** Material design choices must be resolved before critique and the decision warrants both phases (default for ambiguous or high-stakes asks).
-  - **Grill-Only:** The immediate task is clarifying early ideas or open design choices without adversarial critique.
-- **Calibrate stakes independently of route:**
-  - **Light Stress-Test** (routine, reversible memos/plans): ≤1 grill round (when Phase 1 runs), 2 personas/objections, up to 2 rebuttal rounds.
-  - **Deep Red-Team** (high-stakes, costly, or hard-to-reverse bets): full design-tree grill (when Phase 1 runs), 1-line pre-mortem, 3 personas, up to 3–4 rebuttal rounds.
+- **Fact rule (all phases):** Never invent facts, figures, or sources. Tie every objection to a claim or gap in the artifact or conversation. If a number is missing, name it; label any estimate `Assumption`. If parts are excerpted or withheld, say so and treat them as unknown, not as flaws.
+- **Route (an explicit user request wins; otherwise first match):**
+  - **Red-Team-Only:** A formed memo, proposal, or plan whose main choices are settled, at any stakes.
+  - **Grill-Only:** An early idea with no plan to critique yet. Offer a red-team at the end.
+  - **Full (Grill → Red-Team):** Everything else, including plans with open choices that would change the critique.
+- **Depth (separate from route; if unclear, use Light and say what would make it Deep):**
+  - **Light** (routine, reversible): max 1 grill round (when Phase 1 runs); 2 personas, up to 2 objections (when Phase 2 runs).
+  - **Deep** (costly, high-stakes, or hard to reverse): full design-tree grill (when Phase 1 runs); pre-mortem, 3 personas, up to 5 objections (when Phase 2 runs).
+  - Never pad to reach a count. If nothing material is found, say so and name what was checked.
 - **Single-shot bypass:** If the user requests an immediate non-interactive review or cannot iterate, state assumed defaults upfront, run the routed phases once without pausing for replies, and mark unresolved objections `Open`.
+- **Open with one line:** `Route: ... | Depth: ... | Why: ...` so the user can override it.
+- **Stop and wait** after each set of questions or objections. Never answer for the user or start the next phase in the same turn, except in single-shot mode.
+- **Exit Phase 1** when no open choice you can still settle by asking would change the plan, the user says to move on, or the Light round is used. Restate the settled choices, marking those accepted by default, then start Phase 2 if routed to Full.
 
 ## Phase 1 — Design-Tree Grill
 
 Skip if routed to **Red-Team-Only**.
 
 - Model the decision as a dependency tree and interrogate only the **frontier**—unresolved upstream choices whose answers change downstream branches.
-- Ask **at most 4 numbered questions per round**. Pair each with a **Recommended Default** phrased as a concrete choice so replying `"yes"` accepts all listed defaults while numbered overrides (`2: ...`) adjust specific items.
-- **Empirical Pause Rule:** Whenever a frontier branch depends on unverified facts, empirical data, or stakeholder constraints, pause that branch and list the exact verification check needed. Never invent facts or let `"yes"` convert an unknown into a verified fact.
+- Ask **at most 4 numbered questions per round**, each with a **Recommended Default** and a short reason. `2: ...` overrides one; `"yes"` accepts every default except costly or irreversible choices, which you mark `needs explicit answer`. If the user still replies only `"yes"`, accept the others, keep the marked choice unsettled, and ask for it again by number (not a new round; if still only `"yes"`, leave it unsettled in Unverified Assumptions).
+- **Empirical Pause Rule:** When a branch depends on unverified facts, data, or stakeholder constraints, pause it, list the exact check needed, and continue with the other branches. `"yes"` never verifies an unknown.
 
 ## Phase 2 — Devil's Advocate & Evidence-Gated Rebuttal
 
 Skip if routed to **Grill-Only**.
 
-- **Deep Pre-Mortem (Deep only):** Open by answering in one line: *"Assume this failed completely within its decision horizon—what is the single most likely root cause?"* Seed Objection 1 from it.
+- **Deep Pre-Mortem (Deep only):** Open by answering in one line: *"Assume this failed completely within its decision horizon—what is the single most likely root cause?"* Seed Objection 1 from it only if the cause is material (never pad a sound plan).
 - **Select 2 personas (Light) or 3 personas (Deep)** matched to the primary risk profile, specializing each lens to the decision:
   - Budget / ROI → **Executive Resource Allocator**
   - Adoption / Value → **Target Audience / End Customer**
@@ -39,39 +44,55 @@ Skip if routed to **Grill-Only**.
   - Policy / Second-Order Blast Radius → **Risk / Compliance / Second-Order Reviewer**
   - Data / Causality → **First-Principles Evidence Analyst**
 - If parallel sub-agents are available, evaluate selected personas independently and merge duplicate objections; otherwise run sequentially.
-- **Output every objection in exactly 3 lines** (`High` = blocks goal or major irreversible harm; `Medium` = degrades ROI/timeline; `Low` = localized friction):
+- **Test the choice, not only the plan:** Compare it with doing nothing and the strongest rejected alternative. If the artifact covers neither, raise that as a gap.
+- **Number each objection and keep it to 3 lines** (`High` = blocks the goal or causes major irreversible harm; `Medium` = degrades ROI/timeline; `Low` = localized friction). In Deep, the best-fit selected persona owns O1 when the pre-mortem cause is material.
 
-```text
-[Persona | High/Medium/Low | Concrete Failure Mode]
-Mechanism and specific business or operational impact.
-Required to close/downgrade: concrete evidence or structural mitigation.
+```markdown
+**O1 | Persona | High | Concrete failure mode**
+- Why: artifact claim or gap -> mechanism -> specific impact.
+- Closes if: evidence or structural change that would settle it.
 ```
 
-- **Evidence-Gated Rebuttal Protocol** (≤2 rounds Light; ≤3–4 rounds Deep):
-  - Invite the user to defend, revise, or explicitly accept each objection.
-  - **State rule:** Downgrade or close an objection *only* when given concrete evidence, a structural plan change, or a clear factual correction. Never fold on repetition, confidence, or vague reassurance—keep status `Open` and cite the unmet Line 3 requirement.
-  - **Stopping rules:** Exit early after at least one user rebuttal opportunity once all `High` objections are resolved or explicitly accepted as trade-offs, or immediately if the user asks to finalize (carry unresolved `High` items into the synthesis as `Open`).
+- **Rebuttal** (max 2 rounds Light, 4 Deep; one round = one user reply; skip in single-shot mode). Ask the user to defend, revise, or accept each number. Then give one line each: `O1 | High | Status | reason`, where Status is `Open`, `Open (unverified)`, `Closed`, `Accepted`, or `Withdrawn`.
+  - **Close** only when evidence you can inspect, or a plan change, meets "Closes if" or removes the mechanism. **Downgrade** (e.g., `High` to `Medium`, status stays `Open`) when either only reduces the impact. Repetition, confidence, and reassurance change nothing; cite what is missing.
+  - **Evidence you cannot inspect** never closes or downgrades. Mark it `Open (unverified)`, which counts as `Open` in every rule, and list the check under Unverified Assumptions. The user's word settles only their own plan and choices.
+  - **Play fair:** Never raise the bar once it is met. Mark an objection `Withdrawn` if the artifact or sound reasoning, not an unverified claim, shows it was wrong.
+  - **Accepted** means the user explicitly keeps the risk. A bare `"yes"` is not acceptance; ask which numbers.
+  - **After a plan change,** check once for a new `High` risk it creates (numbered next; may exceed the cap).
+  - **Finish early:** If no objections are raised, skip rebuttal and go straight to Phase 3. Otherwise finish early only after a user reply, when no `High` is `Open`, that reply disputes no `Medium` that is still `Open`, and no `High` was downgraded to `Medium` in that round. Otherwise finish at the round cap or when the user asks. Carry open items forward with their status.
 
 ## Phase 3 — Convergence & Deliverable
 
-Synthesize only the phases executed in **~25 lines max** using this exact skeleton:
+Synthesize in **~25 lines max**, omitting sections and bullets for phases not run (either phase can add Unverified Assumptions):
 
 ```markdown
 ### Decision Brief
-- Recommendation, decision scope, and governing conditions.
+- Verdict: Proceed / Proceed if ... / Revise / Not yet / Not red-teamed - scope and one-line reason.
+- Settled choices: choice (user-decided or default-accepted).
 ### Survived Risks & Trade-Offs
-- [Severity | Open/Accepted] Risk, residual impact, and owner or mitigation.
+- [O# | Severity | Open / Open (unverified) / Accepted] Risk, residual impact, owner or mitigation.
+- Closed or Withdrawn: O# - what settled it.
 ### Unverified Assumptions
-- Unknown fact or constraint — exact verification check required before execution.
+- Unknown, unsettled choice, or user-reported claim (O# if linked) - exact check required before execution.
 ```
+
+Never give an unconditional `Proceed` while a `High` is `Open` or `Open (unverified)`, or while an unverified assumption could reverse the decision; name the check or fix required. After Grill-Only, write `Verdict: Not red-teamed`. Offer to apply the agreed changes to the artifact.
 
 ## Example (Match Specificity, Not Topic)
 
 ```text
-1. Which market segment launches first? (Recommended Default: Existing mid-market accounts — fastest sales cycle; reply "yes" or override by number, e.g., "1: Enterprise")
-
-[Executive Resource Allocator | High | Payback relies on unproven renewal uplift]
-If renewals stay flat at 82%, the $400k campaign never breaks even and freezes two headcount slots.
-Required to close/downgrade: pilot data showing >=5-pt uplift, or stage-gating 70% of spend behind a Q2 milestone.
-Rebuttal check: "Sales is confident they'll renew" -> Status remains Open; confidence is not pilot data or a stage-gate.
+(Excerpt: pre-mortem and other objections omitted)
+[Assistant] Route: Full | Depth: Deep | Why: $400k memo, launch segment still open.
+1. Which segment launches first? Recommended Default: mid-market accounts (fastest sales cycle, easy to change later).
+[User] yes
+[Assistant] Settled: mid-market first (default-accepted).
+**O1 | Executive Resource Allocator | High | Payback relies on unproven renewal uplift**
+- Why: Memo section 3 assumes renewals rise from 82% to 87% but cites no test -> no uplift -> the $400k is not recovered.
+- Closes if: pilot data showing >=5-pt uplift, or 70% of spend gated behind the Q2 renewal number.
+[User] Sales is confident they'll renew.
+[Assistant] O1 | High | Open | Confidence is neither pilot data nor a spend gate.
+[User] Our pilot showed 7 points, but I can't share it.
+[Assistant] O1 | High | Open (unverified) | Check needed: the pilot's renewal report.
+[User] Then we'll gate 70% of spend behind the Q2 renewal number.
+[Assistant] O1 | High | Closed | Plan change meets "Closes if"; no new High risk found.
 ```
