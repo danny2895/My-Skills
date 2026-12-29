@@ -6,7 +6,7 @@ Portable, provider-agnostic Agent Skills formatted with [`agentskills.io`](https
 
 | File | Skill | Size | What it does |
 |------|-------|------|--------------|
-| [`decision-stress-test.md`](decision-stress-test.md) | **Decision Stress-Test** | 98 lines | Stress-tests memos, proposals, strategies, research plans, and complex decisions through frontier questioning and evidence-gated devil's-advocate critique. |
+| [`decision-stress-test.md`](decision-stress-test.md) | **Decision Stress-Test** | 99 lines | Stress-tests and locks memos, proposals, strategies, specs, designs, plans, and complex decisions through frontier questioning and evidence-gated devil's-advocate critique. |
 | [`email-thread-summariser.md`](email-thread-summariser.md) | **Email Thread Summariser & RACI Tracker** | 52 lines | Summarises single email chains and multi-file case bundles (`.msg`, `.eml`, `.html`, `.docx`, pasted text) into an auditable operational brief with chronological branches, action queues, RACI governance, and risk flags. |
 | [`ppt-vba-generator.md`](ppt-vba-generator.md) | **Brand-Aware PPT VBA Generator** | 106 lines | Converts brand guidelines Markdown and a topic brief or outline into crash-proof, cross-platform PowerPoint VBA macros with anti-overflow geometry and a slide-by-slide visual asset guide. |
 | [`skill-creator.md`](skill-creator.md) | **Skill Creator** | 78 lines | Designs, scaffolds, evaluates, and refines both single-file pure-Markdown Agent Skills and multi-file bundles (`scripts/`, `references/`, `assets/`, `evals/evals.json`). |
@@ -15,11 +15,11 @@ Portable, provider-agnostic Agent Skills formatted with [`agentskills.io`](https
 
 ### Decision Stress-Test
 
-- **Context-first intake, global fact rule & explicit turn control:** Announces `Route: ... | Depth: ... | Why: ...`, never invents facts or figures (treats excerpted/withheld parts as unknown, not flaws), stops and waits after each set of questions or objections, and recaps settled choices when exiting Phase 1.
+- **Context-first intake, global fact rule & explicit turn control:** Inspects memos, notes, drafts, relevant docs, files, and constraints in context or readily accessible; announces `Route: ... | Depth: ... | Why: ...`; never invents facts or figures (treats excerpted/withheld parts as unknown, not flaws); stops and waits after each set of questions or objections (except single-shot mode or when Phase 2 raises no objections); and recaps settled choices when exiting Phase 1.
 - **Route (honors explicit overrides; otherwise first match):**
-  - **Red-Team-Only:** Formed memos, proposals, or plans whose main choices are settled, at any stakes.
-  - **Grill-Only:** Early ideas with no plan to critique yet (offers a red-team at the end).
-  - **Full (Grill → Red-Team):** Everything else, including plans with open choices that would change the critique.
+  - **Red-Team-Only:** Formed memos, proposals, specs, designs, or plans whose main choices are settled, at any stakes.
+  - **Grill-Only:** Early ideas with no formed plan, spec, or design to critique yet (offers a red-team at the end).
+  - **Full (Grill → Red-Team):** Everything else, including specs, designs, or plans with open choices that would change the critique.
   - **Single-shot bypass:** When an immediate non-interactive review is requested or iteration isn't possible, states assumed defaults upfront, runs the routed phases once without pausing, and marks unresolved objections `Open`.
 - **Depth (separate from route; defaults to Light when unclear):**
   - **Light** (routine, reversible): max 1 grill round (when Phase 1 runs); 2 personas, up to 2 objections (when Phase 2 runs), up to 2 rebuttal rounds.
@@ -27,8 +27,8 @@ Portable, provider-agnostic Agent Skills formatted with [`agentskills.io`](https
   - Never pads to reach a count; if nothing material is found, says so and names what was checked.
 - **Three-phase workflow:**
   1. **Design-Tree Grill:** Up to 4 frontier questions per round with recommended defaults (`2: ...` overrides one; `"yes"` accepts defaults except costly/irreversible choices marked `needs explicit answer`) and an **Empirical Pause Rule** for unverified facts.
-  2. **Devil's Advocate & Evidence-Gated Rebuttal:** Tests alternatives (doing nothing / strongest rejected option); 2–3 domain-matched personas (`Executive Resource Allocator`, `Target Audience / End Customer`, `Execution / Operations Owner`, `Risk / Compliance / Second-Order Reviewer`, `First-Principles Evidence Analyst`) issuing numbered 3-line objections (`O1 | Persona | Severity | Failure mode`, `Why`, `Closes if`) tracked through `Open`, `Open (unverified)`, `Closed`, `Accepted`, and `Withdrawn`. Objections close only on inspectable evidence or a plan change; uninspectable evidence stays `Open (unverified)` and never closes or downgrades a risk.
-  3. **Convergence:** ~25-line synthesis covering **Decision Brief** (verdict: `Proceed` / `Proceed if ...` / `Revise` / `Not yet` / `Not red-teamed`, plus settled choices; blocks unconditional `Proceed` while any `High` is `Open` or `Open (unverified)`), **Survived Risks & Trade-Offs** (plus `Closed`/`Withdrawn`), and **Unverified Assumptions**.
+  2. **Devil's Advocate & Evidence-Gated Rebuttal:** Tests alternatives (doing nothing / strongest rejected option) when material; 2–3 domain-matched personas (`Executive Resource Allocator`, `Target Audience / End Customer`, `Execution / Operations Owner` covering delivery/feasibility/maintenance, `Risk / Compliance / Second-Order Reviewer` covering policy/security/compatibility/rollback/second-order effects, `First-Principles Evidence Analyst`) issuing numbered 3-line objections (`O1 | Persona | Severity | Failure mode`, `Why`, `Closes if`) tracked through `Open`, `Open (unverified)`, `Closed`, `Accepted`, and `Withdrawn`. Objections close only on inspectable evidence or a plan change; uninspectable evidence stays `Open (unverified)` and never closes or downgrades a risk.
+  3. **Convergence:** ~25-line synthesis (~30 for a spec, design, or plan) covering **Decision Brief** (verdict: `Proceed` / `Proceed if ...` / `Revise` / `Not yet` / `Not red-teamed`, settled choices, and — for a spec, design, or plan — non-goals plus done-when checks or rollback gate, or `Not set`, proposed until `Proceed` / `Proceed if ...`; blocks unconditional `Proceed` while any `High` is `Open` or `Open (unverified)`), **Survived Risks & Trade-Offs** (plus `Closed`/`Withdrawn`), and **Unverified Assumptions**, offering to create or update the artifact file (or provide it as Markdown in chat).
 
 ### Email Thread Summariser & RACI Tracker
 

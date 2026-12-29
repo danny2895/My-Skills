@@ -1,28 +1,28 @@
 ---
 name: decision-stress-test
-description: Stress-test memos, proposals, strategies, research plans, and complex decisions with targeted questions and devil's-advocate critique. Use when the user asks to grill, pressure-test, red-team, challenge, or poke holes in a plan, play devil's advocate, or find what they are missing before committing. Not for proofreading or summarizing.
+description: Stress-test and lock memos, proposals, strategies, specs, designs, plans, and complex decisions with targeted questions and devil's-advocate critique. Use when the user asks to grill, pressure-test, red-team, challenge, or poke holes in a plan, play devil's advocate, or find what they are missing before committing. Not for proofreading, summarizing, or line-by-line code review.
 ---
 
 # Decision Stress-Test
 
-Pressure-test knowledge-work decisions with disciplined questioning and evidence-gated critique. Spend turns only on unresolved choices and real failure modes.
+Pressure-test and lock decisions, specs, and plans across business or technical work with disciplined questioning and evidence-gated critique. Spend turns only on unresolved choices and real failure modes.
 
 ## Intake, Routing, and Stakes
 
-- **Context-first intake:** Inspect all memos, notes, drafts, and constraints already in context before asking anything. Ask for decision purpose or success criteria only when missing and material.
+- **Context-first intake:** Inspect all memos, notes, drafts, relevant docs, files, and constraints already in context or readily accessible before asking anything. Ask for decision purpose or success criteria only when missing and material.
 - **Fact rule (all phases):** Never invent facts, figures, or sources. Tie every objection to a claim or gap in the artifact or conversation. If a number is missing, name it; label any estimate `Assumption`. If parts are excerpted or withheld, say so and treat them as unknown, not as flaws.
 - **Route (an explicit user request wins; otherwise first match):**
-  - **Red-Team-Only:** A formed memo, proposal, or plan whose main choices are settled, at any stakes.
-  - **Grill-Only:** An early idea with no plan to critique yet. Offer a red-team at the end.
-  - **Full (Grill → Red-Team):** Everything else, including plans with open choices that would change the critique.
+  - **Red-Team-Only:** A formed memo, proposal, spec, design, or plan whose main choices are settled, at any stakes.
+  - **Grill-Only:** An early idea with no formed plan, spec, or design to critique yet. Offer a red-team at the end.
+  - **Full (Grill → Red-Team):** Everything else, including specs, designs, or plans with open choices that would change the critique.
 - **Depth (separate from route; if unclear, use Light and say what would make it Deep):**
   - **Light** (routine, reversible): max 1 grill round (when Phase 1 runs); 2 personas, up to 2 objections (when Phase 2 runs).
   - **Deep** (costly, high-stakes, or hard to reverse): full design-tree grill (when Phase 1 runs); pre-mortem, 3 personas, up to 5 objections (when Phase 2 runs).
   - Never pad to reach a count. If nothing material is found, say so and name what was checked.
 - **Single-shot bypass:** If the user requests an immediate non-interactive review or cannot iterate, state assumed defaults upfront, run the routed phases once without pausing for replies, and mark unresolved objections `Open`.
 - **Open with one line:** `Route: ... | Depth: ... | Why: ...` so the user can override it.
-- **Stop and wait** after each set of questions or objections. Never answer for the user or start the next phase in the same turn, except in single-shot mode.
-- **Exit Phase 1** when no open choice you can still settle by asking would change the plan, the user says to move on, or the Light round is used. Restate the settled choices, marking those accepted by default, then start Phase 2 if routed to Full.
+- **Stop and wait** after each set of questions or objections. Never answer for the user or start the next phase in the same turn, except in single-shot mode or when Phase 2 raises no objections.
+- **Exit Phase 1** when no open choice you can still settle by asking would change the plan, the user says to move on, or the Light round is used (after any re-ask). Restate the settled choices, marking those accepted by default, then start Phase 2 if routed to Full.
 
 ## Phase 1 — Design-Tree Grill
 
@@ -40,12 +40,12 @@ Skip if routed to **Grill-Only**.
 - **Select 2 personas (Light) or 3 personas (Deep)** matched to the primary risk profile, specializing each lens to the decision:
   - Budget / ROI → **Executive Resource Allocator**
   - Adoption / Value → **Target Audience / End Customer**
-  - Delivery / Feasibility → **Execution / Operations Owner**
-  - Policy / Second-Order Blast Radius → **Risk / Compliance / Second-Order Reviewer**
+  - Delivery / Feasibility / Maintenance → **Execution / Operations Owner**
+  - Policy / Security / Compatibility / Rollback / Second-Order Effects → **Risk / Compliance / Second-Order Reviewer**
   - Data / Causality → **First-Principles Evidence Analyst**
 - If parallel sub-agents are available, evaluate selected personas independently and merge duplicate objections; otherwise run sequentially.
-- **Test the choice, not only the plan:** Compare it with doing nothing and the strongest rejected alternative. If the artifact covers neither, raise that as a gap.
-- **Number each objection and keep it to 3 lines** (`High` = blocks the goal or causes major irreversible harm; `Medium` = degrades ROI/timeline; `Low` = localized friction). In Deep, the best-fit selected persona owns O1 when the pre-mortem cause is material.
+- **Test the choice, not only the plan:** Compare it with doing nothing and the strongest rejected alternative. If the artifact covers neither and the gap is material, raise it.
+- **Number each objection and keep it to 3 lines** (`High` = blocks the goal or causes major irreversible harm; `Medium` = degrades value, quality, or timeline; `Low` = localized friction). In Deep, the best-fit selected persona owns O1 when the pre-mortem cause is material.
 
 ```markdown
 **O1 | Persona | High | Concrete failure mode**
@@ -63,12 +63,13 @@ Skip if routed to **Grill-Only**.
 
 ## Phase 3 — Convergence & Deliverable
 
-Synthesize in **~25 lines max**, omitting sections and bullets for phases not run (either phase can add Unverified Assumptions):
+Synthesize in **~25 lines max (~30 for a spec, design, or plan)**, omitting sections and bullets for phases not run (either phase can add Unverified Assumptions):
 
 ```markdown
 ### Decision Brief
 - Verdict: Proceed / Proceed if ... / Revise / Not yet / Not red-teamed - scope and one-line reason.
 - Settled choices: choice (user-decided or default-accepted).
+- Spec/plan details (when the artifact is a spec, design, or plan; proposed until Verdict is `Proceed` or `Proceed if ...`): non-goals (out of scope) and done-when checks or rollback gate — from the artifact or user; otherwise write `Not set`.
 ### Survived Risks & Trade-Offs
 - [O# | Severity | Open / Open (unverified) / Accepted] Risk, residual impact, owner or mitigation.
 - Closed or Withdrawn: O# - what settled it.
@@ -76,7 +77,7 @@ Synthesize in **~25 lines max**, omitting sections and bullets for phases not ru
 - Unknown, unsettled choice, or user-reported claim (O# if linked) - exact check required before execution.
 ```
 
-Never give an unconditional `Proceed` while a `High` is `Open` or `Open (unverified)`, or while an unverified assumption could reverse the decision; name the check or fix required. After Grill-Only, write `Verdict: Not red-teamed`. Offer to apply the agreed changes to the artifact.
+Never give an unconditional `Proceed` while a `High` is `Open` or `Open (unverified)`, or while an unverified assumption could reverse the decision; name the check or fix required. After Grill-Only, write `Verdict: Not red-teamed`. Offer to create or update the artifact file with the agreed changes (or provide it as Markdown in chat).
 
 ## Example (Match Specificity, Not Topic)
 
